@@ -72,8 +72,8 @@ All **5 Notebooks** in the `./notebooks/` directory have been **pre-executed and
 ## Quickstart
 
 ### **1. Prerequisites**
-- **Python 3.9 – 3.12** ([python.org/downloads](https://www.python.org/downloads/))
-- **Java Runtime / OpenJDK 11+** ([adoptium.net](https://adoptium.net/)) — required by `PaDEL-Descriptor.jar` to compute molecular fingerprints. Verify with `java -version`.
+- **Python 3.9 – 3.12**
+- **Java Runtime / OpenJDK 11+** — required by `PaDEL-Descriptor.jar` to compute molecular fingerprints. 
 
 ### **2. Clone the Repository & Launch (One Command)**
 
