@@ -1,4 +1,4 @@
-# 🧬 Computational Drug Discovery: ALK Bioactivity Prediction (QSAR & Streamlit Web App)
+# 🧬 Computational Drug Discovery: ALK Bioactivity Prediction
 
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest%20QSAR-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
@@ -6,11 +6,11 @@
 [![Streamlit](https://img.shields.io/badge/Web%20App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Target](https://img.shields.io/badge/ChEMBL%20Target-ALK%20(CHEMBL4247)-6366f1)](https://www.ebi.ac.uk/chembl/explore/target/CHEMBL4247)
 
-An end-to-end **Bioinformatics & Quantitative Structure-Activity Relationship (QSAR)** machine learning pipeline and interactive **Streamlit web application** for discovering and screening potent small-molecule inhibitors targeting **Anaplastic Lymphoma Kinase (`ALK`, *Homo sapiens* — `CHEMBL4247`)**.
+An end-to-end **Bioinformatics and Quantitative Structure-Activity Relationship (QSAR)** ML pipeline and interactive **Streamlit web application** for discovering and screening potent small-molecule inhibitors targeting **Anaplastic Lymphoma Kinase (`ALK`, *Homo sapiens* — `CHEMBL4247`)**.
 
 ---
 
-## 🎯 Problem Statement & What This Project Solves
+## Problem Statement
 
 ### **The Clinical & Drug Discovery Challenge**
 1. **ALK-Positive Lung Cancer:** **Anaplastic Lymphoma Kinase (ALK)** is a receptor tyrosine kinase encoded by the *ALK* gene. Oncogenic chromosomal rearrangements (such as the *EML4-ALK* fusion), point mutations, and amplifications drive **ALK-positive non-small-cell lung cancer (NSCLC)** (~5% of all lung cancer patients, often metastatic), anaplastic large-cell lymphoma, and neuroblastoma.
@@ -30,7 +30,7 @@ This project replaces manual trial-and-error screening with an **in silico QSAR 
 
 ---
 
-## 🖼️ Visual Results & Screenshots
+## Visual Results & Screenshots
 
 ### **1. Exploratory Data Analysis & Lipinski Rule-of-Five Profiling (`Part 2`)**
 Active (`pIC50 >= 6.0`) and inactive (`pIC50 <= 5.0`) ALK inhibitors occupy distinct regions in molecular weight vs. lipophilicity (`MW` vs. `LogP`) chemical space and exhibit statistically significant differences (`p < 0.05`, Mann-Whitney U test) across hydrogen-bond donors and acceptors:
@@ -58,10 +58,9 @@ The Streamlit web application takes SMILES strings and compound IDs, computes th
 
 ---
 
-## 📓 Executed Jupyter Notebooks (Viewable Directly on GitHub)
+## Executed Notebooks
 
-All **5 Jupyter Notebooks** in the `./notebooks/` directory have been **pre-executed and saved with their full outputs, tables, and embedded PNG plots**. Anyone visiting this GitHub repository can click any notebook below to read the code, explanations, and visual outputs directly in their browser—or open them in Google Colab / local Jupyter to re-run them from scratch:
-
+All **5 Notebooks** in the `./notebooks/` directory have been **pre-executed and saved with their full outputs, tables, and embedded PNG plots**. 
 1. [`notebooks/ALK_Drug_Discovery_Part_1_Data_Collection.ipynb`](./notebooks/ALK_Drug_Discovery_Part_1_Data_Collection.ipynb) — ChEMBL API target query (`CHEMBL4247`), IC50 filtering, deduplication (`1,960` compounds), and bioactivity class labeling.
 2. [`notebooks/ALK_Drug_Discovery_Part_2_Exploratory_Data_Analysis.ipynb`](./notebooks/ALK_Drug_Discovery_Part_2_Exploratory_Data_Analysis.ipynb) — SMILES salt stripping, RDKit Lipinski Rule-of-5 calculation, `IC50 -> pIC50` transformation, Box/Scatter plots, and Mann-Whitney U tests.
 3. [`notebooks/ALK_Drug_Discovery_Part_3_Descriptor_Calculation.ipynb`](./notebooks/ALK_Drug_Discovery_Part_3_Descriptor_Calculation.ipynb) — `.smi` preparation and headless `PaDEL-Descriptor` calculation of 881 PubChem Substructure Fingerprints (`alk_06_bioactivity_data_3class_pIC50_pubchem_fp.csv`).
@@ -70,56 +69,15 @@ All **5 Jupyter Notebooks** in the `./notebooks/` directory have been **pre-exec
 
 ---
 
-## 📂 Repository Structure
-
-```text
-alk-bioactivity-discovery/
-├── app.py                                      # Interactive Streamlit Web Application (Part 6)
-├── train_alk_model.py                          # Standalone Script to Train/Rebuild alk_model.pkl & Verify Metrics
-├── bioactivity_prediction_app.ipynb            # Root Notebook for Model Building & Pickle Export
-├── alk_06_bioactivity_data_3class_pIC50_pubchem_fp.csv  # Final Curated ALK Dataset (1,960 compounds × 881 PubChemFP + pIC50)
-├── descriptor_list.csv                         # 228 High-Variance PubChemFP Features Retained by VarianceThreshold(0.10)
-├── descriptors_output.csv                      # Sample PaDEL-Descriptor Output Matrix
-├── example_alk_inhibitors.txt                  # Built-in Demo SMILES: FDA-Approved ALK Drugs (Crizotinib, Ceritinib, Alectinib, Brigatinib, Lorlatinib)
-├── example_acetylcholinesterase.txt            # Original Benchmark Example SMILES File
-├── logo.png                                    # Application Header Banner Image
-├── requirements.txt                            # Python Dependencies for Local Execution & Streamlit Cloud
-├── run_project.sh                              # One-Click macOS / Linux Setup & App Launcher
-├── run_project.bat                             # One-Click Windows Setup & App Launcher
-├── README.md                                   # Project Documentation, Visual Results & Setup Guide
-├── .gitignore                                  # Excludes alk_model.pkl (>90MB) and venv/ from Git commits
-├── PaDEL-Descriptor/                           # Bundled PaDEL-Descriptor Java CLI & PubchemFingerprinter.xml
-├── assets/                                     # Generated EDA, Regression, Tuning, Benchmark & Web App Screenshots
-├── data/                                       # Complete Sequence of Curated ALK Datasets (alk_01 to alk_06)
-└── notebooks/                                  # Pre-Executed 5-Part Jupyter Notebooks (with Inline Outputs & Plots)
-    ├── ALK_Drug_Discovery_Part_1_Data_Collection.ipynb
-    ├── ALK_Drug_Discovery_Part_2_Exploratory_Data_Analysis.ipynb
-    ├── ALK_Drug_Discovery_Part_3_Descriptor_Calculation.ipynb
-    ├── ALK_Drug_Discovery_Part_4_Random_Forest_and_Tuning.ipynb
-    └── ALK_Drug_Discovery_Part_5_Compare_Regressors.ipynb
-```
-
----
-
-## 🚀 Quickstart: How Anyone Can Clone & Run This Project
+## Quickstart
 
 ### **1. Prerequisites**
 - **Python 3.9 – 3.12** ([python.org/downloads](https://www.python.org/downloads/))
 - **Java Runtime / OpenJDK 11+** ([adoptium.net](https://adoptium.net/)) — required by `PaDEL-Descriptor.jar` to compute molecular fingerprints. Verify with `java -version`.
 
 ### **2. Clone the Repository & Launch (One Command)**
-```bash
-git clone https://github.com/<YOUR-GITHUB-USERNAME>/alk-bioactivity-discovery.git
-cd alk-bioactivity-discovery
 
-# On macOS / Linux:
-chmod +x run_project.sh && ./run_project.sh
-
-# On Windows:
-run_project.bat
-```
-
-### **3. Or Run Step-by-Step Manually**
+### **3. Or Run Step by Step Manually**
 ```bash
 # 1. Create and activate a virtual environment
 python3 -m venv venv
@@ -129,10 +87,10 @@ source venv/bin/activate        # On Windows: venv\Scripts\activate
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# 3. Train/verify the Random Forest QSAR model (generates alk_model.pkl in ~5s)
+# 3. Train/verify the Random Forest QSAR model (generates alk_model.pkl)
 python train_alk_model.py
 
-# 4. Launch the interactive Streamlit web application
+# 4. Launch the interactive streamlit web application
 streamlit run app.py
 ```
 Open **`http://localhost:8501`** in your browser to screen the built-in FDA-approved ALK inhibitors (`Crizotinib`, `Ceritinib`, `Alectinib`, `Brigatinib`, `Lorlatinib`), upload a custom `.txt`/`.smi` file, or paste SMILES strings directly.
