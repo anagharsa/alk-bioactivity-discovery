@@ -1,0 +1,13 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+venv/
+
+# Temporary runtime files
+molecule.smi
+test_padel*.csv
+
+# Note: If pushing to GitHub without Git LFS, alk_model.pkl (~66 MB) can be generated
+# locally in seconds via `python train_alk_model.py`
+alk_model.pkl
