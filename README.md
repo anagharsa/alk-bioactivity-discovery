@@ -12,11 +12,11 @@ An end-to-end **Bioinformatics and Quantitative Structure-Activity Relationship 
 
 ## Problem Statement
 
-### **The Clinical and Drug Discovery Challenge**
+### **The Clinical and drug discovery challenge**
 1. **ALK-Positive Lung Cancer:** **Anaplastic Lymphoma Kinase (ALK)** is a receptor tyrosine kinase encoded by the *ALK* gene. Oncogenic chromosomal rearrangements (such as the *EML4-ALK* fusion), point mutations, and amplifications drive **ALK-positive non-small-cell lung cancer (NSCLC)** (~5% of all lung cancer patients, often metastatic), anaplastic large-cell lymphoma, and neuroblastoma.
-2. **High Cost & Attrition of Wet-Lab Screening:** Traditional *in vitro* High-Throughput Screening (HTS) and experimental synthesis cost millions of dollars and take years to evaluate candidate compounds, with high late-stage clinical trial failure rates due to poor potency or unfavorable pharmacokinetic (ADME) profiles.
+2. **High Cost and attrition of wet lab screening:** Traditional *in vitro* High-Throughput Screening (HTS) and experimental synthesis cost millions of dollars and take years to evaluate candidate compounds, with high late-stage clinical trial failure rates due to poor potency or unfavorable pharmacokinetic (ADME) profiles.
 
-### **What This Project Solves and How It Solves It**
+### **What this project solves and how**
 This project replaces manual trial-and-error screening with an **in silico QSAR Machine Learning Pipeline** and **Real-Time Web Screening Tool** that predicts a molecule's biological inhibitory potency (**pIC50**) directly from its 1D chemical structure (`SMILES` notation) before chemical synthesis:
 
 | Stage | How It Works | Output / Value Added |
