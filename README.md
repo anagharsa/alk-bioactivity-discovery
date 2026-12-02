@@ -12,11 +12,11 @@ An end-to-end **Bioinformatics and Quantitative Structure-Activity Relationship 
 
 ## Problem Statement
 
-### **The Clinical & Drug Discovery Challenge**
+### **The Clinical and Drug Discovery Challenge**
 1. **ALK-Positive Lung Cancer:** **Anaplastic Lymphoma Kinase (ALK)** is a receptor tyrosine kinase encoded by the *ALK* gene. Oncogenic chromosomal rearrangements (such as the *EML4-ALK* fusion), point mutations, and amplifications drive **ALK-positive non-small-cell lung cancer (NSCLC)** (~5% of all lung cancer patients, often metastatic), anaplastic large-cell lymphoma, and neuroblastoma.
 2. **High Cost & Attrition of Wet-Lab Screening:** Traditional *in vitro* High-Throughput Screening (HTS) and experimental synthesis cost millions of dollars and take years to evaluate candidate compounds, with high late-stage clinical trial failure rates due to poor potency or unfavorable pharmacokinetic (ADME) profiles.
 
-### **What This Project Solves & How It Solves It**
+### **What This Project Solves and How It Solves It**
 This project replaces manual trial-and-error screening with an **in silico QSAR Machine Learning Pipeline** and **Real-Time Web Screening Tool** that predicts a molecule's biological inhibitory potency (**pIC50**) directly from its 1D chemical structure (`SMILES` notation) before chemical synthesis:
 
 | Stage | How It Works | Output / Value Added |
@@ -30,16 +30,16 @@ This project replaces manual trial-and-error screening with an **in silico QSAR 
 
 ---
 
-## Visual Results & Screenshots
+## Results
 
-### **1. Exploratory Data Analysis & Lipinski Rule-of-Five Profiling (`Part 2`)**
+### **1. Exploratory Data Analysis and Lipinski Rule-of-Five Profiling (`Part 2`)**
 Active (`pIC50 >= 6.0`) and inactive (`pIC50 <= 5.0`) ALK inhibitors occupy distinct regions in molecular weight vs. lipophilicity (`MW` vs. `LogP`) chemical space and exhibit statistically significant differences (`p < 0.05`, Mann-Whitney U test) across hydrogen-bond donors and acceptors:
 
 ![Lipinski Descriptors and pIC50 Boxplots](assets/plot_eda_boxplots.png)
 
 ![Chemical Space MW vs LogP Scatter Plot](assets/plot_MW_vs_LogP.png)
 
-### **2. Random Forest QSAR Regression & Hyperparameter Tuning (`Part 4`)**
+### **2. Random Forest QSAR Regression and Hyperparameter Tuning (`Part 4`)**
 Evaluating the Random Forest model on the 20% held-out test set yields strong correlation between experimental and predicted `pIC50` values, while hyperparameter tuning maps test `R²` across `n_estimators`:
 
 ![Experimental vs Predicted pIC50 Scatter Plot](assets/plot_experimental_vs_predicted.png)
@@ -51,7 +51,7 @@ Comparing machine learning regressors on the identical PubChem fingerprint split
 
 ![Model Comparison R-Squared and RMSE Bar Charts](assets/plot_model_comparison.png)
 
-### **4. Interactive Streamlit Web Application (`app.py`)**
+### **4. Interactive streamlit web app (`app.py`)**
 The Streamlit web application takes SMILES strings and compound IDs, computes the 881 PubChem fingerprints via `PaDEL-Descriptor`, filters down to the 228 model features, predicts `pIC50` and nanomolar `IC50 (nM)`, evaluates Lipinski's Rule of Five, and renders 2D molecular structures:
 
 ![Streamlit Web Application Prediction Output](assets/streamlit_webapp_preview.png)
@@ -71,13 +71,11 @@ All **5 Notebooks** in the `./notebooks/` directory have been **pre-executed and
 
 ## Quickstart
 
-### **1. Prerequisites**
-- **Python 3.9 – 3.12**
+### **Prerequisites**
+- **Python 3.9+**
 - **Java Runtime / OpenJDK 11+** — required by `PaDEL-Descriptor.jar` to compute molecular fingerprints. 
 
-### **2. Clone the Repository & Launch (One Command)**
-
-### **3. Or Run Step by Step Manually**
+### **Step by Step Instructions**
 ```bash
 # 1. Create and activate a virtual environment
 python3 -m venv venv
